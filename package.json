@@ -1,0 +1,20 @@
+{
+  "name": "shiplog-2026-netlify",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "description": "ShipLog 2026 — Foil-Stamped Year in Review Almanac powered natively by Netlify Database (managed Postgres + automatic SQL migrations).",
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/dev_server.mjs",
+    "test": "node tests/run_tests.mjs",
+    "qa": "node scripts/visual_qa.mjs"
+  },
+  "dependencies": {
+    "@netlify/database": "^2.0.4"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
