@@ -490,12 +490,14 @@ code {
 
 .migration-chip {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   padding: 0.2rem 0.55rem;
   border-radius: 999px;
   background: rgba(52, 211, 153, 0.13);
   border: 1px solid rgba(52, 211, 153, 0.36);
   color: var(--riso-mint);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .kpi-grid {
@@ -540,11 +542,11 @@ code {
 
 .sql-peek {
   display: block;
-  font-size: 0.7rem;
+  font-size: 0.64rem;
+  line-height: 1.45;
   color: var(--ink-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  word-break: break-word;
 }
 
 /* ================= VIEW NAVIGATION ================= */
