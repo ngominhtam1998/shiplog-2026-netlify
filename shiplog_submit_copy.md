@@ -2,20 +2,26 @@
 
 > **Target Track:** Netlify Unwrapped 2026 — Week 2 · Theme: **`Year in review`**  
 > **Featured Primitive:** **`Netlify Database`** (`@netlify/database` managed PostgreSQL + automatic `0001_init.sql` migrations)  
-> **Window:** Opens **Mon Dec 8, 2026 08:00 UTC** (`12:00 AM PT`) -> Closes **Tue Dec 15, 2026 07:59 UTC** (`Mon Dec 14 11:59 PM PT`)  
+> **Window:** Opens **Tue Dec 8, 2026 08:00 UTC** (`12:00 AM PT`) -> Closes **Tue Dec 15, 2026 07:59 UTC** (`Mon Dec 14 11:59 PM PT`)  
 > **CRITICAL COMPLIANCE LOCK:** Deploy to Netlify ONLY after Week 2 opens (`>= 2026-12-08 08:00 UTC`), and DO NOT push new production deploys after deadline until winners are announced on **Fri Dec 18, 2026**!
 
 ---
 
-## 1. Exact Day-0 Production Deploy Commands (Run on Mon Dec 8 >= 08:00 UTC)
+## 1. Exact Day-0 Production Deploy Commands (Run on Tue Dec 8 >= 08:00 UTC)
 
 ```powershell
 Set-Location 'C:\Users\DELL\.gemini\antigravity\scratch\survival-30d\hackathons\netlify-shiplog-2026'
 npm install
+npm run build
 npm test
 netlify sites:create --name shiplog-2026-almanac
-netlify database init --yes
+netlify link --name shiplog-2026-almanac
+# Do NOT run `netlify database init --yes` (it scaffolds an extra starter migration!).
+# `@netlify/database` in package.json + `netlify/database/migrations/0001_init.sql` auto-provisions Postgres & applies migrations on deploy.
 netlify deploy --prod
+# Fallback per Netlify Database docs: if a --prod-first deploy returns `401 Access Denied` on `createSiteDatabase`,
+# run a preview deploy (`netlify deploy`) first, then `netlify deploy --prod`.
+netlify database status --branch production --json
 ```
 
 ### Post-Deploy Live Verification Checklist (Before Submitting URL on `netlify.com/unwrapped`)

@@ -75,11 +75,10 @@ npm run qa        # Runs live Headless Chrome QA across Desktop (1440x900) & Mob
 
 ```bash
 netlify init
-netlify database init --yes
 netlify deploy --prod
 ```
 
-Netlify automatically provisions the managed Postgres instance, injects `NETLIFY_DB_URL` / `NETLIFY_DB_DRIVER`, and applies `netlify/database/migrations/0001_init.sql` during deployment.
+Because `@netlify/database` is installed in `package.json`, Netlify automatically provisions the managed Postgres instance, injects `NETLIFY_DB_URL` / `NETLIFY_DB_DRIVER`, and applies `netlify/database/migrations/0001_init.sql` during deployment (no extra `netlify database init` scaffolding needed).
 
 ## License
 

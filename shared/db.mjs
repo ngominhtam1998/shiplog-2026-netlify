@@ -14,13 +14,21 @@ import { createLocalStore } from './store.mjs';
 
 const sharedLocalFallback = createLocalStore();
 
+function readEnvVar(name) {
+  const fromNetlify = globalThis.Netlify?.env?.get?.(name);
+  if (fromNetlify) return fromNetlify;
+  return process.env[name] || '';
+}
+
 function resolveNetlifyDbClient() {
-  const connStr = process.env.NETLIFY_DB_URL || process.env.NETLIFY_DATABASE_URL || '';
+  const netlifyDbUrl = readEnvVar('NETLIFY_DB_URL');
+  const aliasDbUrl = readEnvVar('NETLIFY_DATABASE_URL');
+  const connStr = netlifyDbUrl || aliasDbUrl;
   if (!connStr) return null;
   try {
     // Official zero-config call when NETLIFY_DB_URL is injected by Netlify Database;
     // falls back to passing NETLIFY_DATABASE_URL explicitly if configured under the alias.
-    return process.env.NETLIFY_DB_URL
+    return netlifyDbUrl
       ? getDatabase()
       : getDatabase({ connectionString: connStr });
   } catch {
@@ -314,7 +322,7 @@ export function getRepository({ dbClient = null, fallbackStore = sharedLocalFall
   if (dbClient) {
     return createPostgresRepository(dbClient);
   }
-  const activeConn = process.env.NETLIFY_DB_URL || process.env.NETLIFY_DATABASE_URL || '';
+  const activeConn = readEnvVar('NETLIFY_DB_URL') || readEnvVar('NETLIFY_DATABASE_URL');
   if (activeConn) {
     if (!cachedPgRepo || cachedConnStr !== activeConn) {
       const client = resolveNetlifyDbClient();
